@@ -1,8 +1,9 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>Events | Creative Corner</title>
 
@@ -11,406 +12,186 @@
   <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
-    *{margin:0;padding:0;box-sizing:border-box}
-
-    :root{
-      --cream:#f8f2e8;
-      --ink:#090909;
-      --gold:#c89512;
-      --green:#8fbd00;
-      --pink:#cc1b8c;
-      --blue:#1f55d5;
-      --muted:#5f5a52;
-      --card:#fbf6ed;
-      --border:#eadcc2;
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
     }
 
-    html{scroll-behavior:smooth}
-
-    body{
-      font-family:'Inter',sans-serif;
-      background:var(--cream);
-      color:var(--ink);
-      line-height:1.6;
+    :root {
+      --cream: #f8f2e8;
+      --ink: #090909;
+      --gold: #c89512;
+      --border: #eadcc2;
     }
 
-    .navbar{
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-      gap:24px;
-      padding:24px 7%;
-      background:#f6efe3;
-      border-bottom:1px solid #e5d7be;
-      position:sticky;
-      top:0;
-      z-index:100;
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.6;
     }
 
-    .brand{
-      display:flex;
-      align-items:center;
-      gap:14px;
-      text-decoration:none;
-      color:var(--ink);
+    /* NAVIGATION */
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      padding: 24px 7%;
+      background: #f6efe3;
+      border-bottom: 1px solid #e5d7be;
+      position: sticky;
+      top: 0;
+      z-index: 100;
     }
 
-    .brand img{
-      width:46px;
-      height:46px;
-      object-fit:contain;
-      border-radius:50%;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .brand img {
+      width: 46px;
+      height: 46px;
+      object-fit: contain;
+      border-radius: 50%;
     }
 
     .brand span,
-    h1,
-    h2,
-    h3{
-      font-family:'Abril Fatface',serif;
-      line-height:1;
+    h1 {
+      font-family: 'Abril Fatface', serif;
+      line-height: 1;
     }
 
-    .brand span{font-size:2rem}
-
-    .nav-links{
-      display:flex;
-      gap:28px;
-      flex-wrap:wrap;
-      align-items:center;
+    .brand span {
+      font-size: 2rem;
     }
 
-    .nav-links a{
-      color:#2d2a26;
-      text-decoration:none;
-      font-weight:700;
-      font-size:.95rem;
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: #2d2a26;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: .95rem;
     }
 
     .nav-links a:hover,
-    .nav-links a.active{color:var(--gold)}
-
-    .hero{
-      min-height:58vh;
-      display:flex;
-      align-items:center;
-      padding:90px 7%;
-      background:
-        linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.42),rgba(0,0,0,.18)),
-        url('https://images.unsplash.com/photo-1516280440614-37939bbacd81?q=80&w=1800&auto=format&fit=crop');
-      background-position:center;
-      background-size:cover;
-      color:white;
-      position:relative;
+    .nav-links a.active {
+      color: var(--gold);
     }
 
-    .hero:after{
-      content:"";
-      position:absolute;
-      bottom:-1px;
-      left:0;
-      width:100%;
-      height:90px;
-      background:linear-gradient(to bottom,transparent,var(--cream));
+    /* EVENTS PAGE */
+
+    .events-page {
+      padding: 65px 20px 90px;
+      text-align: center;
     }
 
-    .hero-content{
-      max-width:850px;
-      position:relative;
-      z-index:2;
+    .events-page h1 {
+      font-size: clamp(2.8rem, 6vw, 4.5rem);
+      margin-bottom: 14px;
     }
 
-    .eyebrow{
-      color:#ffd15b;
-      letter-spacing:2.5px;
-      font-weight:800;
-      text-transform:uppercase;
-      margin-bottom:16px;
+    .subtitle {
+      color: #5f5a52;
+      font-size: 1.05rem;
+      margin-bottom: 38px;
     }
 
-    .hero h1{
-      font-size:clamp(3.2rem,8vw,7rem);
-      margin-bottom:22px;
+    /* POSTER */
+
+    .poster-card {
+      max-width: 650px;
+      margin: 0 auto;
+      padding: 20px;
+      background: #fbf6ed;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: 0 12px 35px rgba(0,0,0,.07);
     }
 
-    .hero p{
-      font-size:1.2rem;
-      max-width:650px;
-      color:#f1eee8;
-      margin-bottom:32px;
+    .poster-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 850px;
+      object-fit: contain;
+      border-radius: 10px;
     }
 
-    .btn{
-      display:inline-flex;
-      align-items:center;
-      justify-content:center;
-      gap:10px;
-      padding:15px 26px;
-      border-radius:10px;
-      text-decoration:none;
-      font-weight:800;
-      border:0;
-      cursor:pointer;
-      font-size:1rem;
-      transition:.25s;
+    /* CONTACT BUTTON */
+
+    .contact-link {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 14px 26px;
+      background: var(--gold);
+      color: white;
+      text-decoration: none;
+      font-weight: 800;
+      border-radius: 10px;
+      transition: .2s;
     }
 
-    .btn:hover{transform:translateY(-2px)}
-    .btn-gold{background:var(--gold);color:white}
-    .btn-dark{background:var(--ink);color:white}
-    .btn-pink{background:var(--pink);color:white}
-    .btn-blue{background:var(--blue);color:white}
-
-    .intro{
-      padding:70px 7% 20px;
-      max-width:1080px;
+    .contact-link:hover {
+      transform: translateY(-2px);
     }
 
-    .intro h2{
-      font-size:clamp(2.5rem,5vw,4.5rem);
-      margin-bottom:18px;
+    /* FOOTER */
+
+    footer {
+      padding: 30px 7%;
+      background: #070707;
+      color: #c7c2ba;
+      text-align: center;
     }
 
-    .intro p{
-      color:var(--muted);
-      font-size:1.08rem;
-      max-width:780px;
+    /* MOBILE */
+
+    @media(max-width: 760px) {
+      .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .brand span {
+        font-size: 1.7rem;
+      }
+
+      .nav-links {
+        gap: 16px;
+      }
+
+      .events-page {
+        padding: 45px 18px 65px;
+      }
+
+      .poster-card {
+        padding: 12px;
+      }
+
+      .contact-link {
+        width: 100%;
+        max-width: 300px;
+      }
     }
-
-    .events-wrap{
-      padding:40px 7% 90px;
-      display:grid;
-      gap:42px;
-    }
-
-    .event-card{
-      background:var(--card);
-      border:1px solid var(--border);
-      border-radius:22px;
-      overflow:hidden;
-      display:grid;
-      grid-template-columns:420px 1fr;
-      box-shadow:0 12px 35px rgba(0,0,0,.06);
-    }
-    
-    .event-poster{
-      height:420px;
-      display:flex;
-      justify-content:center;
-      align-items:center;
-      background:#f5f1ea;
-      padding:20px;
-    }
-
-    .event-poster img{
-      width:auto;
-      height:auto;
-      max-width:100%;
-      max-height:100%;
-      object-fit:contain;
-      display:block;
-     }
-
-    .event-info{
-      padding:46px;
-      display:flex;
-      flex-direction:column;
-      justify-content:center;
-    }
-
-    .event-meta{
-      display:flex;
-      gap:12px;
-      flex-wrap:wrap;
-      margin-bottom:22px;
-    }
-
-    .pill{
-      display:inline-flex;
-      align-items:center;
-      background:#fffaf2;
-      border:1px solid var(--border);
-      border-radius:999px;
-      padding:8px 14px;
-      font-size:.9rem;
-      font-weight:800;
-    }
-
-    .pill.gold{color:var(--gold)}
-    .pill.green{color:var(--green)}
-    .pill.pink{color:var(--pink)}
-    .pill.blue{color:var(--blue)}
-
-    .event-info h2{
-      font-size:clamp(2.7rem,5vw,5rem);
-      margin-bottom:18px;
-    }
-
-    .event-info p{
-      color:#2a251f;
-      font-size:1.05rem;
-      max-width:720px;
-      margin-bottom:26px;
-    }
-
-    .details{
-      display:grid;
-      gap:12px;
-      margin-bottom:30px;
-    }
-
-    .detail{
-      display:flex;
-      gap:12px;
-      align-items:flex-start;
-      font-weight:700;
-    }
-
-    .detail span:first-child{
-      color:var(--gold);
-      font-weight:900;
-      min-width:24px;
-    }
-
-    .price{
-      font-family:'Abril Fatface',serif;
-      font-size:3rem;
-      line-height:1;
-      margin:6px 0 24px;
-    }
-
-    .open-mic{border-top:8px solid var(--pink)}
-    .mono{border-top:8px solid var(--green)}
-    .sumi{border-top:8px solid var(--blue)}
-
-    .cta-section{
-      margin:0 7% 90px;
-      padding:80px 40px;
-      border-radius:28px;
-      background:linear-gradient(135deg,var(--pink),var(--blue),var(--green),var(--gold));
-      color:white;
-      text-align:center;
-    }
-
-    .cta-section h2{
-      font-size:clamp(2.8rem,5vw,5rem);
-      margin-bottom:18px;
-    }
-
-    .cta-section p{
-      max-width:700px;
-      margin:0 auto 28px;
-      font-size:1.1rem;
-    }
-
-    footer{
-      padding:34px 7%;
-      background:#070707;
-      color:#c7c2ba;
-      text-align:center;
-    }
-
-   @media(max-width:1000px){
-  .event-card{
-    grid-template-columns:1fr;
-  }
-
-  .event-info{
-    padding:32px;
-  }
-
-  .event-info h2{
-    font-size:2.5rem;
-  }
-
-  .price{
-    font-size:2.3rem;
-  }
-}
-
-@media(max-width:760px){
-  .navbar{
-    flex-direction:column;
-    align-items:flex-start;
-  }
-
-  .brand span{
-    font-size:1.7rem;
-  }
-
-  .nav-links{
-    gap:16px;
-  }
-
-  .events-wrap{
-    padding:30px 5% 70px;
-    gap:28px;
-  }
-
-  .event-card{
-    border-radius:18px;
-  }
-
-  .event-info{
-    padding:22px;
-  }
-
-  .event-info h2{
-    font-size:1.9rem;
-    line-height:1.05;
-  }
-
-  .event-info p{
-    font-size:1rem;
-    margin-bottom:20px;
-  }
-
-  .event-meta{
-    gap:8px;
-    margin-bottom:16px;
-  }
-
-  .pill{
-    font-size:.8rem;
-    padding:7px 12px;
-  }
-
-  .details{
-    gap:10px;
-    margin-bottom:22px;
-  }
-
-  .detail{
-    gap:10px;
-    font-size:.95rem;
-  }
-
-  .price{
-    font-size:1.9rem;
-    margin:0 0 18px;
-  }
-
-  .btn,
-  .btn-gold,
-  .btn-dark,
-  .btn-pink,
-  .btn-blue{
-    width:100%;
-  }
-
-  .cta-section{
-    margin:0 5% 70px;
-    padding:50px 24px;
-    border-radius:22px;
-  }
-
-  .cta-section h2{
-    font-size:2.3rem;
-  }
-}
- </style>
+  </style>
 </head>
 
 <body>
+
+  <!-- NAVIGATION -->
 
   <header class="navbar">
     <a class="brand" href="index.html">
@@ -422,66 +203,38 @@
       <a href="index.html">Home</a>
       <a href="lessons.html">Lessons</a>
       <a class="active" href="events.html">Events</a>
-      <a href="parties.html">Parties</a>      
+      <a href="parties.html">Parties</a>
       <a href="contact.html">Contact</a>
     </nav>
   </header>
 
-  <section class="hero">
-    <div class="hero-content">
-      <div class="eyebrow">✦ What’s Happening</div>
-      <h1>Upcoming Events</h1>
-      <p>
-        Join us for creative community nights, workshops, music, and hands-on art experiences
-        at Creative Corner.
-      </p>
-    </div>
-  </section>
-</section>
+  <!-- EVENTS -->
 
-</main>
-  <main class="events-wrap" id="events">
-  
-   <article class="event-card open-mic">
-    <div class="event-poster">
-      <img src="november-open.png" alt="Open Mic Night Poster">
-    </div>
+  <main class="events-page">
 
-    <div class="event-info">
-      <div class="event-meta">
-        <span class="pill pink">Open Mic</span>
-        <span class="pill">November 12th & 20th</span>
-        <span class="pill">8:00 PM start</span>
-      </div>
+    <h1>Upcoming Events</h1>
 
-      <h2>Open Mic Night</h2>
-      <p>Join us for an open mic night! Perform your own original music, covers, poetry, magic, or whatever else! Come alone or bring a friend!</p>
-
-      <div class="price">FREE</div>
-
-      <div class="details">
-        <div class="detail"><span>✓</span><span>November 12th and 20th, 2026</span></div>
-        <div class="detail"><span>✓</span><span>8:00 PM</span></div>
-        <div class="detail"><span>✓</span><span>Free Sign-Up</span></div>
-        <div class="detail"><span>✓</span><span>3 song maximum or 10 minute set</span></div>
-      </div>
-    </div>
-  </article>
-
-
-  <section class="cta-section">
-    <h2>Want to join us?</h2>
-    <p>
-      RSVP for an upcoming event or contact Creative Corner with questions about workshops,
-      private lessons, or parties.
+    <p class="subtitle">
+      See what's happening at Creative Corner!
     </p>
-      <a href="contact.html" class="btn primary">
-  Contact Us
-  </a>
-  </section>
+
+    <div class="poster-card">
+      <img
+        src="december-events.png"
+        alt="Creative Corner December Events poster"
+      >
+    </div>
+
+    <a href="contact.html" class="contact-link">
+      Questions? Contact Us
+    </a>
+
+  </main>
+
+  <!-- FOOTER -->
 
   <footer>
-    © 2026 Creative Corner • Upcoming Events
+    © 2026 Creative Corner • West Hempstead, NY
   </footer>
 
 </body>
